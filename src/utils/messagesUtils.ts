@@ -5,7 +5,10 @@ export default async function sendMessage<T extends Message, K = undefined>(mess
         return await chrome.runtime.sendMessage<T, K>(message);
     } catch (error) {
         if (error instanceof Error) {
-            if (error.message === "Could not establish connection. Receiving end does not exist.") {
+            if (
+                error.message === "Could not establish connection. Receiving end does not exist." ||
+                error.message === "The message port closed before a response was received." // Firefox
+            ) {
                 return console.debug(
                     `An error occurred while sending a message of type ${message.type} to destination ${message.target}: No active message receivers`
                 );

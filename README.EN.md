@@ -22,17 +22,23 @@
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/fkgamejmaiikhojcmjoaaegdimdalnom?color=red&label=Latest+version&logo=google-chrome&logoColor=red&style=for-the-badge)][1]
 
-> * Developed and tested for **Google Chrome**
+> * Developed and tested for **Google Chrome**, with a build for **Firefox** (115+)
 > * Can be installed on any Chromium browser - Opera (GX), Vivaldi, etc.
 > * In Microsoft Edge, click "Allow extensions from other stores" fisrt (is asked)
 
-### Firefox version when?
+### Firefox version?
 
-There are currently no plans to support Firefox.
+Yes. Starting with the current release, a build for Firefox 115+ (ESR) is supported.
 
-1. Firefox does not support some crucial functions *(PiP API and background service workers)*.
-2. Partial support will require an extensive tooling changes.
-3. There is no demand for the Firefox version.
+* Build: `npm run build:firefox` (output in `/dist`)
+* Install: `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on" → pick `manifest.json` from `dist`
+
+For a permanent install, the add-on must be signed/published on [addons.mozilla.org](https://addons.mozilla.org/) (self-distribution) or listed on AMO.
+
+Notes:
+
+* Firefox uses `background.scripts` (MV3 event page) instead of a background service worker — same functionality (`alarms`, `notifications`).
+* Video PiP and the downloader rely on standard Web APIs available in Firefox.
 
 ## Honorable mentions
 

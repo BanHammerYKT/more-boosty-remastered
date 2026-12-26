@@ -22,17 +22,23 @@
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/fkgamejmaiikhojcmjoaaegdimdalnom?color=red&label=%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&logo=google-chrome&logoColor=red&style=for-the-badge)][1]
 
-> * Разрабатывалось и тестировалось для **Google Chrome**
+> * Разрабатывалось и тестировалось для **Google Chrome**, есть сборка для **Firefox** (115+)
 > * Устанавливается в любой браузер на базе Chromium - Яндекс Браузер, Opera (GX), Vivaldi и т.д.
 > * В Microsoft Edge сначала нажми "Разрешить расширения из других магазинов" (если спросит)
 
-### Когда версия для Firefox?
+### Есть версия для Firefox?
 
-На данный момент **версия для Firefox не планируется**.
+Да. Начиная с текущей версии сборка для Firefox 115+ (ESR) поддерживается.
 
-1. Firefox не поддерживает некоторые важные функции расширения *(PiP API и background service workers)*.
-2. Для частичной поддержки потребуется сильно изменить рабочий процесс.
-3. Нет спроса на версию для Firefox.
+* Сборка: `npm run build:firefox` (результат в `/dist`)
+* Установка: `about:debugging#/runtime/this-firefox` → «Загрузить временное дополнение» → выберите `manifest.json` из каталога `dist`
+
+Для постоянной установки нужен подпись add-on на [addons.mozilla.org](https://addons.mozilla.org/) (self-distribution) или публикация в AMO.
+
+Примечания:
+
+* В Firefox вместо background service worker используется `background.scripts` (MV3 event page) — функциональность та же (`alarms`, `notifications`).
+* Просмотр видео (PiP) и загрузчик работают через стандартные Web API, доступные в Firefox.
 
 ## Благодарности
 
@@ -87,6 +93,13 @@
 ### Загрузить расширение в Chrome
 
 Загрузить каталог `dist` на странице расширения Chrome ([инструкция](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked))
+
+### Собрать и загрузить расширение в Firefox
+
+1. Выполните `npm run build:firefox` — в `/dist` будет сгенерирован Firefox-манифест (`browser_specific_settings`, `background.scripts`).
+2. Откройте `about:debugging#/runtime/this-firefox`, нажмите «Загрузить временное дополнение» и выберите `dist/manifest.json`.
+
+Временные дополнения сбрасываются после перезапуска Firefox; для постоянной установки опубликуйте add-on на addons.mozilla.org (или используйте self-distribution).
 
 ### Обрати внимание
 

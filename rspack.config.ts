@@ -84,7 +84,7 @@ const rspack_ = (_: any, argv: any) => {
                         {
                             loader: "builtin:lightningcss-loader",
                             options: {
-                                targets: "chrome >= 110"
+                                targets: "chrome >= 110, firefox >= 115"
                             }
                         },
                         {
@@ -115,7 +115,10 @@ const rspack_ = (_: any, argv: any) => {
                 patterns: [
                     {
                         from: `${PATHS.publicFiles}/`,
-                        to: "../"
+                        to: "../",
+                        globOptions: {
+                            ignore: ["**/manifest.firefox.json"]
+                        }
                     },
                     {
                         from: `${PATHS.publicIcons}/`,

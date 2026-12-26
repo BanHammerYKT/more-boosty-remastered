@@ -44,6 +44,7 @@ jobs:
       matrix:
         command:
           - chrome
+          - firefox
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,12 +58,18 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run prod
+        run: |
+          case ${{ matrix.command }} in
+            firefox) npm run build:firefox ;;
+            *) npm run prod ;;
+          esac
 
       - name: Update extension’s meta
         run: |
           npx dot-json@1 $DIRECTORY/manifest.json version ${{ inputs.version }}
-          npx dot-json@1 $DIRECTORY/manifest.json version_name ${{ inputs.version }}
+          if [ "${{ matrix.command }}" = "chrome" ]; then
+            npx dot-json@1 $DIRECTORY/manifest.json version_name ${{ inputs.version }}
+          fi
 
       - name: Upload to Chrome Web Store
         run: |
