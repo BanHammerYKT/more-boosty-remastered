@@ -965,7 +965,7 @@ function playbackSpeedController(controlsWrapper: HTMLElement, player: HTMLAudio
         decreaseButton.addEventListener("click", (event) => {
             event.preventDefault();
 
-            player.playbackRate = Math.max(player.playbackRate - 0.25, 0.25);
+            player.playbackRate = Math.max(Math.round((player.playbackRate - 0.1) * 10) / 10, 0.25);
             console.debug("Playback decreased", player.playbackRate, player);
             changePlaybackRate(player.playbackRate);
         });
@@ -980,7 +980,7 @@ function playbackSpeedController(controlsWrapper: HTMLElement, player: HTMLAudio
         increaseButton.addEventListener("click", (event) => {
             event.preventDefault();
 
-            player.playbackRate = Math.min(player.playbackRate + 0.25, 4);
+            player.playbackRate = Math.min(Math.round((player.playbackRate + 0.1) * 10) / 10, 4);
             console.debug("Playback increased", player.playbackRate, player);
             changePlaybackRate(player.playbackRate);
         });
@@ -1056,7 +1056,7 @@ async function changePlaybackRate(playbackRate: number) {
 
     // Change the display
     for (const element of displaysList) {
-        element.textContent = `x${playbackRate}`;
+        element.textContent = `x${Math.round(playbackRate * 100) / 100}`;
     }
 
     sendSavePlaybackRateMessage(playbackRate);
